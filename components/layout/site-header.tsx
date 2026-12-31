@@ -1,16 +1,15 @@
 "use client"
 
-import { useState } from "react"
 import Link from "next/link"
-import { usePathname, useRouter } from "next/navigation"
-import { Search } from "lucide-react"
+import { usePathname } from "next/navigation"
 import { BrandWordmark } from "@/components/brand/brand-mark"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 import { authClient } from "@/lib/auth-client"
 import type { HeaderUser } from "@/lib/roles"
+import type { Category } from "@/lib/types"
 import { cn } from "@/lib/utils"
 import { MobileNavSheet } from "./mobile-nav-sheet"
+import { SearchDialog } from "./search-dialog"
 import { ThemeToggle } from "./theme-toggle"
 import { UserMenu } from "./user-menu"
 
@@ -24,12 +23,11 @@ const NAV_LINKS = [
 
 type SiteHeaderProps = {
   initialUser: HeaderUser | null
+  categories?: Category[]
 }
 
-export function SiteHeader({ initialUser }: SiteHeaderProps) {
+export function SiteHeader({ initialUser, categories = [] }: SiteHeaderProps) {
   const pathname = usePathname()
-  const router = useRouter()
-  const [searchQuery, setSearchQuery] = useState("")
   const { data: sessionData, isPending } = authClient.useSession()
 
   const user: HeaderUser | null = isPending
@@ -55,37 +53,16 @@ export function SiteHeader({ initialUser }: SiteHeaderProps) {
         }
       : null
 
-  function handleSearch(e: React.FormEvent) {
-    e.preventDefault()
-    const trimmed = searchQuery.trim()
-    router.push(trimmed ? `/listings?search=${encodeURIComponent(trimmed)}` : "/listings")
-  }
-
   return (
     <header className="sticky top-0 z-40 border-b border-border-subtle bg-background/90 backdrop-blur-md">
       <div className="container flex h-16 items-center justify-between gap-3 md:h-[72px]">
         {/* Left: Brand */}
         <BrandWordmark className="shrink-0" />
 
-        {/* Center: Search Bar (Desktop) */}
-        <form
-          onSubmit={handleSearch}
-          className="relative hidden max-w-sm flex-1 lg:flex xl:max-w-md"
-          role="search"
-        >
-          <Search
-            className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
-            aria-hidden="true"
-          />
-          <Input
-            type="search"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search phones, laptops, furniture..."
-            aria-label="Search marketplace listings"
-            className="h-10 rounded-full border-border/80 bg-surface-subtle pl-10 pr-4 text-sm"
-          />
-        </form>
+        {/* Center: Search Bar Trigger with Ctrl+K / / Shortcut (Desktop) */}
+        <div className="hidden flex-1 justify-center lg:flex">
+          <SearchDialog categories={categories} variant="bar" />
+        </div>
 
         {/* Nav Links (Desktop) */}
         <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
@@ -113,7 +90,8 @@ export function SiteHeader({ initialUser }: SiteHeaderProps) {
         </nav>
 
         {/* Right: Utilities & Auth */}
-        <div className="flex items-center gap-1.5 shrink-0">
+        <div className="flex shrink-0 items-center gap-1">
+          <SearchDialog categories={categories} variant="icon" className="lg:hidden" />
           <ThemeToggle />
           {user ? (
             <UserMenu user={user} />

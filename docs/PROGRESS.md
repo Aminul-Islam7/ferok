@@ -1,5 +1,9 @@
 # Ferok — Progress Log
 
+## 2026-12-31: Tooltips, SearchDialog & Keyboard Shortcuts
+- **What Changed:** Added VelourComb-inspired `SearchDialog` (`Ctrl+K` / `⌘+K` / `/`) with live category chips, popular terms, clear button, and `<kbd>` hints in header. Wrapped `SearchDialog`, `ThemeToggle` (`D`), `FerokAssistant` (`Ctrl+J` / `Esc`), and overlay `WishlistButton` in rounded `Tooltip` components. Passed live categories from `StorefrontLayout` into `SiteHeader`.
+- **Files Touched:** `components/ui/tooltip.tsx`, `components/layout/search-dialog.tsx`, `components/layout/theme-toggle.tsx`, `components/layout/site-header.tsx`, `components/ai/ferok-assistant.tsx`, `components/marketplace/wishlist-button.tsx`, `app/(storefront)/layout.tsx`, `docs/DESIGN.md`, `docs/PROGRESS.md`.
+
 ## 2026-12-31: Full-Stack Implementation, DB Seeding & Live Verification
 - **What Changed:** Completed all 10 `ferok-api` modules (Express 5, MongoDB v8 driver on `ferok_prod`, `jose` JWKS RBAC, Zod v4, Stripe Checkout + raw-body webhook, MongoDB aggregation dashboards, in-app chat, two-layer Gemini AI assistant) and all 46 Next.js 16 App Router pages (storefront, auth, checkout, User/Seller/Admin dashboards, Recharts analytics, PDF receipts, floating `FerokAssistant`). Seeded all 75 documents into `ferok_prod` and provisioned BetterAuth scrypt credential accounts for 4 demo roles. Visually inspected `/`, `/listings`, `/login` (desktop + `375px` mobile) and fixed RSC boundary, X icon contrast, balanced 5-card grid, and Base UI SelectValue labels.
 - **Verification Done:** `ferok` passed `tsc --noEmit` (0 errors), `eslint` (0 errors, 4 RHF warnings), and `next build` (46 routes). `ferok-api` passed syntax checks, live Atlas smoke tests (`/` 200, 8 categories, 8 featured, 18 browsable across 2 pages), and Layer 1 Gemini gate (`gated=true`, `502 ms`).

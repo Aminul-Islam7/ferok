@@ -26,5 +26,10 @@ Warm editorial minimalism adapted for a high-trust pre-owned community marketpla
 - Dialogs on Windows: outer `overflow-hidden`, inner scroll container `flex-1 overflow-y-auto overflow-x-hidden`.
 - Containers: `@utility container` (`max-w-7xl` centered with responsive gutters).
 - Skeletons: geometry-matched in `components/shared/page-skeletons.tsx`.
-- Footer social: new X logo (`public/brand/x-logo.svg`).
+- Footer social: new X logo (inlined `<svg>` path matching `public/brand/x-logo.svg`).
+- Tooltips & Keyboard Shortcuts:
+  - `Ctrl+K` / `⌘+K` or `/` — opens `SearchDialog` (pill input, popular terms, live category chips).
+  - `D` — toggles light/dark theme (ignores inputs/editable targets).
+  - `Ctrl+J` / `⌘+J` — toggles `FerokAssistant` (`Esc` closes).
+  - Tooltips wrap `SearchDialog`, `ThemeToggle`, `FerokAssistant` toggle, and overlay `WishlistButton`.
 - Motion: restrained `motion/react` transitions honoring `prefers-reduced-motion`.

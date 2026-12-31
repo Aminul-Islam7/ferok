@@ -5,6 +5,7 @@ import { Heart } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { apiRequest, ApiError } from "@/lib/api"
 import { authClient, getClientJwtToken } from "@/lib/auth-client"
 import { cn } from "@/lib/utils"
@@ -76,19 +77,28 @@ export function WishlistButton({
   }
 
   return (
-    <button
-      type="button"
-      disabled={pending}
-      onClick={handleToggle}
-      aria-pressed={saved}
-      aria-label={saved ? "Remove from wishlist" : "Save to wishlist"}
-      className={cn(
-        "inline-flex size-9 items-center justify-center rounded-full bg-card/90 text-foreground shadow-ambient backdrop-blur-sm transition-colors hover:bg-card",
-        saved && "text-destructive",
-        className,
-      )}
-    >
-      <Heart className={cn("size-4", saved && "fill-current")} aria-hidden="true" />
-    </button>
+    <Tooltip>
+      <TooltipTrigger
+        render={
+          <button
+            type="button"
+            disabled={pending}
+            onClick={handleToggle}
+            aria-pressed={saved}
+            aria-label={saved ? "Remove from wishlist" : "Save to wishlist"}
+            className={cn(
+              "inline-flex size-9 items-center justify-center rounded-full bg-card/90 text-foreground shadow-ambient backdrop-blur-sm transition-colors hover:bg-card",
+              saved && "text-destructive",
+              className,
+            )}
+          />
+        }
+      >
+        <Heart className={cn("size-4", saved && "fill-current")} aria-hidden="true" />
+      </TooltipTrigger>
+      <TooltipContent>
+        {saved ? "Remove from wishlist" : "Save to wishlist"}
+      </TooltipContent>
+    </Tooltip>
   )
 }

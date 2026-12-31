@@ -7,6 +7,7 @@ import { ArrowUp, Bot, Loader2, MapPin, Sparkles, X } from "lucide-react"
 import { AnimatePresence, motion } from "motion/react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { apiRequest, ApiError } from "@/lib/api"
 import { formatBDT, formatCondition, isAllowedImageUrl } from "@/lib/format"
 import type { AssistantResponse, AssistantSuggestion } from "@/lib/types"
@@ -45,6 +46,21 @@ export function FerokAssistant() {
     if (!open || !scrollRef.current) return
     scrollRef.current.scrollTop = scrollRef.current.scrollHeight
   }, [messages, open, loading])
+
+  useEffect(() => {
+    function handleShortcut(event: KeyboardEvent) {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "j") {
+        event.preventDefault()
+        setOpen((prev) => !prev)
+        return
+      }
+      if (event.key === "Escape" && open) {
+        setOpen(false)
+      }
+    }
+    window.addEventListener("keydown", handleShortcut)
+    return () => window.removeEventListener("keydown", handleShortcut)
+  }, [open])
 
   const msgSeq = useRef(0)
   const nextId = (prefix: string) => {
@@ -267,22 +283,34 @@ export function FerokAssistant() {
       </AnimatePresence>
 
       {/* Floating Toggle Button */}
-      <motion.button
-        type="button"
-        whileHover={{ scale: 1.04 }}
-        whileTap={{ scale: 0.96 }}
-        onClick={() => setOpen((prev) => !prev)}
-        aria-expanded={open}
-        aria-label={open ? "Close Ferok Assistant" : "Open Ferok Assistant"}
-        className="fixed right-4 bottom-5 z-50 inline-flex h-12 items-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-ambient-hover transition-colors hover:bg-primary/90 sm:right-6 sm:bottom-6"
-      >
-        {open ? (
-          <X className="size-4" aria-hidden="true" />
-        ) : (
-          <Sparkles className="size-4" aria-hidden="true" />
-        )}
-        <span className="hidden sm:inline">{open ? "Close" : "Ask Ferok"}</span>
-      </motion.button>
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <motion.button
+              type="button"
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.96 }}
+              onClick={() => setOpen((prev) => !prev)}
+              aria-expanded={open}
+              aria-label={open ? "Close Ferok Assistant" : "Open Ferok Assistant"}
+              className="fixed right-4 bottom-5 z-50 inline-flex h-12 items-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-ambient-hover transition-colors hover:bg-primary/90 sm:right-6 sm:bottom-6"
+            >
+              {open ? (
+                <X className="size-4" aria-hidden="true" />
+              ) : (
+                <Sparkles className="size-4" aria-hidden="true" />
+              )}
+              <span className="hidden sm:inline">{open ? "Close" : "Ask Ferok"}</span>
+            </motion.button>
+          }
+        />
+        <TooltipContent side="left" className="flex items-center gap-2">
+          <span>{open ? "Close assistant" : "Ask Ferok Assistant"}</span>
+          <kbd className="rounded bg-background/15 px-1.5 py-0.5 font-sans text-[10px] font-medium opacity-90">
+            Ctrl J
+          </kbd>
+        </TooltipContent>
+      </Tooltip>
     </>
   )
 }

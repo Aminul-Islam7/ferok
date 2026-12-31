@@ -21,7 +21,8 @@
 - [x] Build `/checkout/[listingId]`, `/payment/success`, `/payment/cancel`, order details timeline, PDF receipt, review modal (2026-12-31)
 - [x] Build User, Seller, Admin dashboards with Recharts + MongoDB aggregation pipelines (2026-12-31)
 - [x] Build `FerokAssistant` floating widget + two-layer Gemini pipeline (2026-12-31)
-- [ ] Commit milestone-scoped history (12+ server, 20+ client) and push both repos to GitHub
+- [x] Commit milestone-scoped history (17 server, 25+ client) and push both repos to GitHub (2026-12-31)
+- [x] Add VelourComb-style tooltips and keyboard shortcuts (`Ctrl+K`/`/` search dialog, `D` theme, `Ctrl+J` assistant) (2026-12-31)
 - [ ] Live end-to-end Stripe checkout test after test keys added
 
 ## Completed
