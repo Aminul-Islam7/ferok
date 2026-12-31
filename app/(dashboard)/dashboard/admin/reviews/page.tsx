@@ -116,7 +116,7 @@ export default function AdminReviewsPage() {
                         {r.rating}
                       </span>
                     </TableCell>
-                    <TableCell className="max-w-[280px] text-sm text-muted-foreground">
+                    <TableCell className="min-w-[220px] max-w-[320px] whitespace-normal break-words text-sm text-muted-foreground">
                       {r.comment}
                     </TableCell>
                     <TableCell className="text-xs text-muted-foreground tabular-nums whitespace-nowrap">
