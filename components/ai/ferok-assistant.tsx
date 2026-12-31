@@ -5,6 +5,8 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowUp, Bot, Loader2, MapPin, Sparkles, X } from "lucide-react"
 import { AnimatePresence, motion } from "motion/react"
+import ReactMarkdown from "react-markdown"
+import remarkGfm from "remark-gfm"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
@@ -170,15 +172,46 @@ export function FerokAssistant() {
                 >
                   <div
                     className={cn(
-                      "max-w-[88%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed whitespace-pre-wrap",
+                      "max-w-[88%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed",
                       entry.role === "user"
-                        ? "rounded-br-md bg-primary text-primary-foreground"
+                        ? "rounded-br-md bg-primary text-primary-foreground whitespace-pre-wrap"
                         : entry.isError
                           ? "rounded-bl-md bg-status-rejected-bg text-status-rejected-fg"
                           : "rounded-bl-md bg-surface-subtle text-foreground",
                     )}
                   >
-                    {entry.text}
+                    {entry.role === "assistant" && !entry.isError ? (
+                      <div className="flex flex-col gap-1.5 break-words [&_a]:font-medium [&_a]:text-primary [&_a]:underline [&_code]:rounded [&_code]:bg-background/80 [&_code]:px-1 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-xs [&_h1]:font-display [&_h1]:text-sm [&_h1]:font-bold [&_h2]:font-display [&_h2]:text-sm [&_h2]:font-bold [&_h3]:font-semibold [&_li]:my-0.5 [&_ol]:list-decimal [&_ol]:pl-4 [&_p]:m-0 [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:pl-4">
+                        <ReactMarkdown
+                          remarkPlugins={[remarkGfm]}
+                          components={{
+                            a: ({ href, children }) => {
+                              const safeHref =
+                                href && (href.startsWith("/") || href.startsWith("https://"))
+                                  ? href
+                                  : undefined
+                              if (!safeHref) return <span>{children}</span>
+                              if (safeHref.startsWith("/")) {
+                                return (
+                                  <Link href={safeHref} onClick={() => setOpen(false)}>
+                                    {children}
+                                  </Link>
+                                )
+                              }
+                              return (
+                                <a href={safeHref} target="_blank" rel="noreferrer">
+                                  {children}
+                                </a>
+                              )
+                            },
+                          }}
+                        >
+                          {entry.text}
+                        </ReactMarkdown>
+                      </div>
+                    ) : (
+                      entry.text
+                    )}
                   </div>
 
                   {entry.suggestedListings && entry.suggestedListings.length > 0 ? (

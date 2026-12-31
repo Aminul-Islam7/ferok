@@ -68,6 +68,8 @@ export type Listing = {
   location: string
   sellerId: string | null
   seller: PublicSeller | null
+  avgRating?: number
+  reviewCount?: number
   status: ListingStatus
   isFeatured: boolean
   views: number

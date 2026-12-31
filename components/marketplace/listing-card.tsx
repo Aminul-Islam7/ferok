@@ -2,9 +2,8 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, BadgeCheck, MapPin, Package } from "lucide-react"
+import { BadgeCheck, MapPin, Package, Star } from "lucide-react"
 import { StatusBadge } from "@/components/shared/status-badge"
-import { Button } from "@/components/ui/button"
 import { formatBDT, formatCondition, isAllowedImageUrl } from "@/lib/format"
 import type { Listing } from "@/lib/types"
 import { WishlistButton } from "./wishlist-button"
@@ -18,26 +17,29 @@ type ListingCardProps = {
 export function ListingCard({ listing, saved = false, onWishlistToggle }: ListingCardProps) {
   const cover = listing.images?.[0] || ""
   const hasImage = isAllowedImageUrl(cover)
+  const reviewCount = listing.reviewCount ?? 0
+  const avgRating = listing.avgRating ?? 0
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl bg-card shadow-ambient transition-shadow duration-200 hover:shadow-ambient-hover">
+    <Link
+      href={`/listings/${listing._id}`}
+      className="group flex h-full flex-col overflow-hidden rounded-2xl bg-card shadow-ambient transition-all duration-200 hover:-translate-y-0.5 hover:shadow-ambient-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+    >
       {/* Thumbnail */}
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface-subtle">
-        <Link href={`/listings/${listing._id}`} className="block size-full">
-          {hasImage ? (
-            <Image
-              src={cover}
-              alt={listing.title}
-              fill
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-              className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-            />
-          ) : (
-            <div className="flex size-full items-center justify-center text-muted-foreground">
-              <Package className="size-10 opacity-40" aria-hidden="true" />
-            </div>
-          )}
-        </Link>
+        {hasImage ? (
+          <Image
+            src={cover}
+            alt={listing.title}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+          />
+        ) : (
+          <div className="flex size-full items-center justify-center text-muted-foreground">
+            <Package className="size-10 opacity-40" aria-hidden="true" />
+          </div>
+        )}
 
         {/* Condition Pill */}
         <div className="pointer-events-none absolute top-3 left-3 flex items-center gap-1.5">
@@ -57,7 +59,7 @@ export function ListingCard({ listing, saved = false, onWishlistToggle }: Listin
         <WishlistButton
           listingId={listing._id}
           initialSaved={saved}
-          className="absolute top-3 right-3"
+          className="absolute top-3 right-3 z-10"
           onToggle={(nextSaved) => onWishlistToggle?.(listing._id, nextSaved)}
         />
       </div>
@@ -74,11 +76,9 @@ export function ListingCard({ listing, saved = false, onWishlistToggle }: Listin
           </span>
         </div>
 
-        <Link href={`/listings/${listing._id}`} className="group/title">
-          <h3 className="line-clamp-1 font-display text-base font-semibold text-foreground transition-colors group-hover/title:text-primary">
-            {listing.title}
-          </h3>
-        </Link>
+        <h3 className="line-clamp-1 font-display text-base font-semibold text-foreground transition-colors group-hover:text-primary">
+          {listing.title}
+        </h3>
 
         <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
           {listing.description}
@@ -91,26 +91,26 @@ export function ListingCard({ listing, saved = false, onWishlistToggle }: Listin
             </p>
             {listing.seller?.sellerStatus === "approved" ? (
               <p className="mt-0.5 inline-flex items-center gap-1 text-xs text-muted-foreground">
-                <BadgeCheck className="size-3.5 text-primary" aria-hidden="true" />
-                <span className="max-w-[130px] truncate">
+                <BadgeCheck className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
+                <span className="max-w-[150px] truncate">
                   {listing.seller.businessName || listing.seller.name}
                 </span>
               </p>
             ) : null}
           </div>
 
-          <Button
-            variant="secondary"
-            size="sm"
-            className="shrink-0 rounded-full"
-            render={<Link href={`/listings/${listing._id}`} />}
-            nativeButton={false}
-          >
-            View
-            <ArrowRight data-icon="inline-end" aria-hidden="true" />
-          </Button>
+          {reviewCount > 0 ? (
+            <span
+              className="inline-flex shrink-0 items-center gap-1 rounded-full bg-surface-subtle px-2.5 py-1 text-xs font-medium text-foreground tabular-nums"
+              aria-label={`Rated ${avgRating} out of 5 from ${reviewCount} ${reviewCount === 1 ? "review" : "reviews"}`}
+            >
+              <Star className="size-3.5 fill-amber-500 text-amber-500" aria-hidden="true" />
+              <span>{avgRating}</span>
+              <span className="text-muted-foreground">({reviewCount})</span>
+            </span>
+          ) : null}
         </div>
       </div>
-    </article>
+    </Link>
   )
 }

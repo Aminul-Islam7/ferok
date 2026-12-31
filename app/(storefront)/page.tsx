@@ -96,7 +96,7 @@ export default async function HomePage() {
 
   return (
     <div className="flex flex-col">
-      {/* Hero Banner */}
+      {/* Hero Banner — Direct Marketplace Search */}
       <section className="relative overflow-hidden border-b border-border-subtle">
         <div className="absolute inset-0">
           <Image
@@ -110,20 +110,19 @@ export default async function HomePage() {
           <div className="hero-veil absolute inset-0" aria-hidden="true" />
         </div>
 
-        <div className="container relative py-14 sm:py-20 lg:py-24">
-          <div className="flex max-w-2xl flex-col gap-5">
-            <h1 className="font-display text-4xl font-bold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-              Pre-owned goods, verified for your community.
+        <div className="container relative pt-28 pb-14 sm:pt-32 sm:pb-16 lg:pt-36 lg:pb-20">
+          <div className="flex max-w-3xl flex-col gap-5">
+            <h1 className="font-display text-4xl font-bold leading-[1.06] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+              Buy &amp; sell verified pre-owned goods.
             </h1>
-            <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Buy and sell second-hand electronics, furniture, vehicles, and everyday
-              essentials with approved local sellers, moderated listings, and secure
-              Stripe checkout.
+            <p className="max-w-xl text-base leading-relaxed text-muted-foreground">
+              Search approved local listings by item, category, or city — checkout safely
+              with Stripe.
             </p>
 
-            {/* Search-first Hero Form */}
+            {/* Functional Marketplace Search Bar + Quick Category Links */}
             <div className="pt-1">
-              <HomeHeroSearch />
+              <HomeHeroSearch categories={categories} />
             </div>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -133,8 +132,8 @@ export default async function HomePage() {
                 render={<Link href="/become-seller" />}
                 nativeButton={false}
               >
-                <Store data-icon="inline-start" aria-hidden="true" />
-                Start Selling
+                <Store className="size-4" aria-hidden="true" />
+                <span>Start Selling</span>
               </Button>
               <Button
                 variant="outline"
@@ -143,8 +142,8 @@ export default async function HomePage() {
                 render={<Link href="/listings" />}
                 nativeButton={false}
               >
-                Explore Listings
-                <ArrowRight data-icon="inline-end" aria-hidden="true" />
+                <span>Explore Listings</span>
+                <ArrowRight className="size-4" aria-hidden="true" />
               </Button>
             </div>
           </div>
