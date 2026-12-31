@@ -86,15 +86,21 @@ export function UserMenu({ user }: UserMenuProps) {
             render={<Link href={dashboardPath} />}
           >
             <LayoutDashboard aria-hidden="true" />
-            Dashboard
+            {user.role === "seller" ? "Seller Dashboard" : "Dashboard"}
           </DropdownMenuItem>
           {user.role === "seller" && user.sellerStatus === "approved" ? (
-            <DropdownMenuItem
-              render={<Link href="/dashboard/seller/listings" />}
-            >
-              <ListChecks aria-hidden="true" />
-              My Listings
-            </DropdownMenuItem>
+            <>
+              <DropdownMenuItem render={<Link href="/dashboard/user" />}>
+                <ShoppingBag aria-hidden="true" />
+                Buyer Dashboard
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                render={<Link href="/dashboard/seller/listings" />}
+              >
+                <ListChecks aria-hidden="true" />
+                My Listings
+              </DropdownMenuItem>
+            </>
           ) : null}
           <DropdownMenuItem render={<Link href={ordersPath} />}>
             <ShoppingBag aria-hidden="true" />

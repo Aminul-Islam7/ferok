@@ -24,13 +24,12 @@ import {
 } from "lucide-react"
 import { toast } from "sonner"
 import { BrandWordmark } from "@/components/brand/brand-mark"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { authClient } from "@/lib/auth-client"
-import { getInitials } from "@/lib/format"
 import type { HeaderUser } from "@/lib/roles"
 import { cn } from "@/lib/utils"
 import { ThemeToggle } from "./theme-toggle"
+import { UserMenu } from "./user-menu"
 
 type NavItem = {
   href: string
@@ -76,7 +75,7 @@ export function getNavItemsForDashboard(
   if (section === "seller") {
     return [
       { href: "/dashboard/seller", label: "Overview", iconKey: "dashboard", exact: true },
-      { href: "/dashboard/seller/listings", label: "My Listings", iconKey: "listings" },
+      { href: "/dashboard/seller/listings", label: "My Listings", iconKey: "listings", exact: true },
       { href: "/dashboard/seller/listings/create", label: "Create Listing", iconKey: "create" },
       { href: "/dashboard/seller/sales", label: "My Sales", iconKey: "sales" },
       { href: "/dashboard/seller/purchases", label: "My Purchases", iconKey: "orders" },
@@ -157,6 +156,29 @@ export function DashboardShell({ section, user, children }: DashboardShellProps)
         </nav>
 
         <div className="mt-auto flex flex-col gap-2 border-t border-border-subtle pt-4">
+          {user.role === "seller" && user.sellerStatus === "approved" ? (
+            <Button
+              variant="secondary"
+              size="sm"
+              className="w-full justify-start rounded-xl"
+              render={
+                <Link href={section === "seller" ? "/dashboard/user" : "/dashboard/seller"} />
+              }
+              nativeButton={false}
+            >
+              {section === "seller" ? (
+                <>
+                  <ShoppingBag data-icon="inline-start" aria-hidden="true" />
+                  Buyer Dashboard
+                </>
+              ) : (
+                <>
+                  <Store data-icon="inline-start" aria-hidden="true" />
+                  Seller Dashboard
+                </>
+              )}
+            </Button>
+          ) : null}
           <Button
             variant="ghost"
             size="sm"
@@ -187,23 +209,7 @@ export function DashboardShell({ section, user, children }: DashboardShellProps)
           </div>
           <div className="flex items-center gap-2.5">
             <ThemeToggle />
-            <div className="flex items-center gap-2.5 rounded-full bg-surface-subtle py-1 pl-1 pr-3">
-              <Avatar className="size-8">
-                <AvatarImage src={user.image || undefined} alt={user.name} />
-                <AvatarFallback className="bg-primary/10 text-xs font-semibold text-primary">
-                  {getInitials(user.name)}
-                </AvatarFallback>
-              </Avatar>
-              <div className="hidden text-left sm:block">
-                <p className="text-xs font-semibold leading-tight">{user.name}</p>
-                <p className="text-[11px] capitalize text-muted-foreground">
-                  {user.role}
-                  {user.role === "seller" && user.sellerStatus
-                    ? ` · ${user.sellerStatus}`
-                    : ""}
-                </p>
-              </div>
-            </div>
+            <UserMenu user={user} />
           </div>
         </header>
 

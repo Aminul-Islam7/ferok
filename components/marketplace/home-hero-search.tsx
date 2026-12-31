@@ -111,7 +111,7 @@ export function HomeHeroSearch({ categories }: HomeHeroSearchProps) {
 
       {/* Quick Category Jump Links */}
       {categories.length > 0 ? (
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex flex-wrap items-center justify-center gap-1.5">
           {categories.slice(0, 6).map((cat) => (
             <Link
               key={cat._id}

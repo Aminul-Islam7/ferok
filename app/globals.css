@@ -288,11 +288,10 @@
 
 @utility hero-veil {
   background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--background) 96%, transparent) 0%,
-    color-mix(in srgb, var(--background) 88%, transparent) 46%,
-    color-mix(in srgb, var(--background) 32%, transparent) 78%,
-    color-mix(in srgb, var(--background) 10%, transparent) 100%
+    180deg,
+    color-mix(in srgb, var(--background) 88%, transparent) 0%,
+    color-mix(in srgb, var(--background) 78%, transparent) 48%,
+    color-mix(in srgb, var(--background) 92%, transparent) 100%
   );
 }
 

@@ -111,21 +111,21 @@ export default async function HomePage() {
         </div>
 
         <div className="container relative pt-28 pb-14 sm:pt-32 sm:pb-16 lg:pt-36 lg:pb-20">
-          <div className="flex max-w-3xl flex-col gap-5">
+          <div className="mx-auto flex max-w-3xl flex-col items-center gap-5 text-center">
             <h1 className="font-display text-4xl font-bold leading-[1.06] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
               Buy &amp; sell verified pre-owned goods.
             </h1>
-            <p className="max-w-xl text-base leading-relaxed text-muted-foreground">
+            <p className="max-w-xl text-base leading-relaxed text-foreground/80">
               Search approved local listings by item, category, or city — checkout safely
               with Stripe.
             </p>
 
             {/* Functional Marketplace Search Bar + Quick Category Links */}
-            <div className="pt-1">
+            <div className="w-full pt-1">
               <HomeHeroSearch categories={categories} />
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
               <Button
                 size="lg"
                 className="h-11 rounded-full px-6"

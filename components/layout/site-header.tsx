@@ -66,13 +66,6 @@ export function SiteHeader({ initialUser, categories = [] }: SiteHeaderProps) {
         }
       : null
 
-  const islandClass = cn(
-    "transition-all duration-200",
-    floating
-      ? "rounded-full border border-border/60 bg-card/85 shadow-ambient backdrop-blur-md"
-      : "rounded-full border border-transparent bg-transparent shadow-none",
-  )
-
   return (
     <header
       className={cn(
@@ -83,20 +76,14 @@ export function SiteHeader({ initialUser, categories = [] }: SiteHeaderProps) {
           : "border-b border-border-subtle bg-background/92 backdrop-blur-md",
       )}
     >
-      <div className="container flex h-16 items-center justify-between gap-3 md:h-[74px]">
-        {/* Brand Island */}
-        <div className={cn("shrink-0 px-3 py-1.5", floating ? islandClass : "px-0")}>
+      <div className="container flex h-16 items-center justify-between gap-3 md:grid md:h-[74px] md:grid-cols-[1fr_auto_1fr]">
+        {/* Brand */}
+        <div className="shrink-0 md:justify-self-start">
           <BrandWordmark />
         </div>
 
-        {/* Center Minimal Nav Island */}
-        <nav
-          aria-label="Primary navigation"
-          className={cn(
-            "hidden items-center gap-1 p-1 md:flex",
-            islandClass,
-          )}
-        >
+        {/* Center Minimal Nav */}
+        <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex md:justify-self-center">
           {NAV_LINKS.map((link) => {
             const active = pathname === link.href || pathname.startsWith(`${link.href}/`)
             return (
@@ -108,7 +95,9 @@ export function SiteHeader({ initialUser, categories = [] }: SiteHeaderProps) {
                   "rounded-full px-3.5 py-1.5 text-sm font-medium whitespace-nowrap transition-colors",
                   active
                     ? "bg-primary/12 text-primary"
-                    : "text-muted-foreground hover:bg-surface-subtle hover:text-foreground",
+                    : floating
+                      ? "text-foreground/85 hover:bg-foreground/10 hover:text-foreground"
+                      : "text-muted-foreground hover:bg-surface-subtle hover:text-foreground",
                 )}
               >
                 {link.label}
@@ -117,8 +106,8 @@ export function SiteHeader({ initialUser, categories = [] }: SiteHeaderProps) {
           })}
         </nav>
 
-        {/* Right Utilities & Auth Island */}
-        <div className={cn("flex shrink-0 items-center gap-1 p-1", islandClass)}>
+        {/* Right Utilities & Auth */}
+        <div className="flex shrink-0 items-center gap-1 md:justify-self-end">
           <SearchDialog categories={categories} variant="icon" />
           <ThemeToggle />
           {user ? (
