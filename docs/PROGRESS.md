@@ -1,0 +1,11 @@
+# Ferok — Progress Log
+
+## 2026-12-31: Full-Stack Implementation, DB Seeding & Live Verification
+- **What Changed:** Completed all 10 `ferok-api` modules (Express 5, MongoDB v8 driver on `ferok_prod`, `jose` JWKS RBAC, Zod v4, Stripe Checkout + raw-body webhook, MongoDB aggregation dashboards, in-app chat, two-layer Gemini AI assistant) and all 46 Next.js 16 App Router pages (storefront, auth, checkout, User/Seller/Admin dashboards, Recharts analytics, PDF receipts, floating `FerokAssistant`). Seeded all 75 documents into `ferok_prod` and provisioned BetterAuth scrypt credential accounts for 4 demo roles. Visually inspected `/`, `/listings`, `/login` (desktop + `375px` mobile) and fixed RSC boundary, X icon contrast, balanced 5-card grid, and Base UI SelectValue labels.
+- **Verification Done:** `ferok` passed `tsc --noEmit` (0 errors), `eslint` (0 errors, 4 RHF warnings), and `next build` (46 routes). `ferok-api` passed syntax checks, live Atlas smoke tests (`/` 200, 8 categories, 8 featured, 18 browsable across 2 pages), and Layer 1 Gemini gate (`gated=true`, `502 ms`).
+- **Pending User Action:** Add `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET` in `ferok-api/.env`, and decide whether to set `GEMINI_RESPONSE_MODEL=gemini-3.5-flash-lite` (tested 1.18s vs `gemini-helium` timing out).
+
+## 2026-12-31: Bootstrap, Research, Assets & Living Docs
+- **What Changed:** Analyzed assignment PDF (17 pages), `ferok_build_plan.md`, `ferok_env_guide.md`, seed JSON (75 docs across 7 collections), and all 4 reference repos (`velourcomb`, `velourcomb-api`, `setspace`, `setspace-api`). Visually inspected `velourcomb.vercel.app`, `setspace-studios.vercel.app`, Back Market, eBay, Vinted (Bikroy hit anti-bot gate, skipped). Verified `@google/genai` and `better-auth` APIs via Context7. Copied all bundled SVGs/images into `ferok/public/` and `ferok/app/icon.svg`. Initialized `ferok-api` git/npm/docs and `ferok` living docs.
+- **Files Touched:** `ferok/.gitignore`, `ferok/.env.example`, `ferok/AGENTS.md`, `ferok/docs/*.md`, `ferok/public/**`, `ferok/app/icon.svg`, `ferok-api/.gitignore`, `ferok-api/.env.example`, `ferok-api/AGENTS.md`, `ferok-api/CLAUDE.md`.
+- **Verification Done:** Verified `ferok-api` npm install exited 0 with 0 vulnerabilities. Flagged missing `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` in `ferok-api/.env`.
