@@ -19,6 +19,10 @@ export function ListingCard({ listing, saved = false, onWishlistToggle }: Listin
   const hasImage = isAllowedImageUrl(cover)
   const reviewCount = listing.reviewCount ?? 0
   const avgRating = listing.avgRating ?? 0
+  const sellerReviewCount = listing.seller?.reviewCount ?? 0
+  const sellerAvgRating = listing.seller?.avgRating ?? 0
+  const displayCount = reviewCount > 0 ? reviewCount : sellerReviewCount
+  const displayRating = reviewCount > 0 ? avgRating : sellerAvgRating
 
   return (
     <Link
@@ -99,14 +103,15 @@ export function ListingCard({ listing, saved = false, onWishlistToggle }: Listin
             ) : null}
           </div>
 
-          {reviewCount > 0 ? (
+          {displayCount > 0 ? (
             <span
               className="inline-flex shrink-0 items-center gap-1 rounded-full bg-surface-subtle px-2.5 py-1 text-xs font-medium text-foreground tabular-nums"
-              aria-label={`Rated ${avgRating} out of 5 from ${reviewCount} ${reviewCount === 1 ? "review" : "reviews"}`}
+              title={reviewCount > 0 ? "Item rating" : "Seller rating"}
+              aria-label={`Rated ${displayRating} out of 5 from ${displayCount} ${displayCount === 1 ? "review" : "reviews"}`}
             >
               <Star className="size-3.5 fill-amber-500 text-amber-500" aria-hidden="true" />
-              <span>{avgRating}</span>
-              <span className="text-muted-foreground">({reviewCount})</span>
+              <span>{displayRating}</span>
+              <span className="text-muted-foreground">({displayCount})</span>
             </span>
           ) : null}
         </div>

@@ -21,7 +21,26 @@ export default async function ListingDetailPage({
     notFound()
   }
 
+  const listing = listingRes.value
   const reviews = reviewsRes.status === "fulfilled" ? reviewsRes.value : []
 
-  return <ListingDetailView listing={listingRes.value} reviews={reviews} />
+  let sellerReviews: Review[] = []
+  if (listing.sellerId && reviews.length === 0) {
+    try {
+      const sellerRes = await apiRequest<{ items: Review[] }>(
+        `/api/reviews/seller/${listing.sellerId}`,
+      )
+      sellerReviews = sellerRes.items || []
+    } catch {
+      sellerReviews = []
+    }
+  }
+
+  return (
+    <ListingDetailView
+      listing={listing}
+      reviews={reviews}
+      sellerReviews={sellerReviews}
+    />
+  )
 }

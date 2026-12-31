@@ -47,9 +47,14 @@ import { WishlistButton } from "./wishlist-button"
 type ListingDetailViewProps = {
   listing: Listing
   reviews: Review[]
+  sellerReviews?: Review[]
 }
 
-export function ListingDetailView({ listing, reviews }: ListingDetailViewProps) {
+export function ListingDetailView({
+  listing,
+  reviews,
+  sellerReviews = [],
+}: ListingDetailViewProps) {
   const router = useRouter()
   const { data: session } = authClient.useSession()
   const images = listing.images.filter(isAllowedImageUrl)
@@ -221,48 +226,66 @@ export function ListingDetailView({ listing, reviews }: ListingDetailViewProps) 
 
           {/* Reviews */}
           <div className="rounded-2xl bg-card p-6 shadow-ambient">
-            <h2 className="font-display text-xl font-semibold">
-              Buyer Reviews{" "}
-              <span className="text-base font-normal text-muted-foreground tabular-nums">
-                ({reviews.length})
-              </span>
-            </h2>
-            {reviews.length === 0 ? (
-              <p className="mt-3 text-sm text-muted-foreground">
-                No reviews for this listing yet. Verified feedback appears after delivery.
-              </p>
-            ) : (
-              <div className="mt-4 flex flex-col gap-4">
-                {reviews.map((review) => (
-                  <div
-                    key={review._id}
-                    className="rounded-xl bg-surface-subtle p-4"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-sm font-semibold">
-                        {review.reviewer?.name || "Verified Buyer"}
-                      </span>
-                      <span className="text-xs text-muted-foreground tabular-nums">
-                        {formatDate(review.createdAt)}
-                      </span>
-                    </div>
-                    <div className="mt-1 flex items-center gap-0.5 text-amber-500">
-                      {Array.from({ length: 5 }).map((_, i) => (
-                        <Star
-                          key={i}
-                          className={cn(
-                            "size-3.5",
-                            i < review.rating ? "fill-current" : "opacity-25",
-                          )}
-                          aria-hidden="true"
-                        />
+            {(() => {
+              const showingSellerReviews = reviews.length === 0 && sellerReviews.length > 0
+              const displayedReviews = showingSellerReviews ? sellerReviews : reviews
+              return (
+                <>
+                  <h2 className="font-display text-xl font-semibold">
+                    {showingSellerReviews ? "Seller Reviews" : "Buyer Reviews"}{" "}
+                    <span className="text-base font-normal text-muted-foreground tabular-nums">
+                      ({displayedReviews.length})
+                    </span>
+                  </h2>
+                  {showingSellerReviews ? (
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      Verified feedback from this seller&apos;s previous delivered orders.
+                    </p>
+                  ) : null}
+                  {displayedReviews.length === 0 ? (
+                    <p className="mt-3 text-sm text-muted-foreground">
+                      No reviews yet. Verified feedback appears after delivery.
+                    </p>
+                  ) : (
+                    <div className="mt-4 flex flex-col gap-4">
+                      {displayedReviews.map((review) => (
+                        <div
+                          key={review._id}
+                          className="rounded-xl bg-surface-subtle p-4"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-sm font-semibold">
+                              {review.reviewer?.name || "Verified Buyer"}
+                            </span>
+                            <span className="text-xs text-muted-foreground tabular-nums">
+                              {formatDate(review.createdAt)}
+                            </span>
+                          </div>
+                          {showingSellerReviews && review.listing?.title ? (
+                            <p className="mt-0.5 text-xs text-primary">
+                              {review.listing.title}
+                            </p>
+                          ) : null}
+                          <div className="mt-1 flex items-center gap-0.5 text-amber-500">
+                            {Array.from({ length: 5 }).map((_, i) => (
+                              <Star
+                                key={i}
+                                className={cn(
+                                  "size-3.5",
+                                  i < review.rating ? "fill-current" : "opacity-25",
+                                )}
+                                aria-hidden="true"
+                              />
+                            ))}
+                          </div>
+                          <p className="mt-2 text-sm text-foreground">{review.comment}</p>
+                        </div>
                       ))}
                     </div>
-                    <p className="mt-2 text-sm text-foreground">{review.comment}</p>
-                  </div>
-                ))}
-              </div>
-            )}
+                  )}
+                </>
+              )
+            })()}
           </div>
         </div>
 
