@@ -23,6 +23,22 @@ import {
 import { getDashboardPathForRole } from "@/lib/roles"
 import { cn } from "@/lib/utils"
 
+function GoogleMonochromeIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="size-4 shrink-0"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M21.805 10.023H12v3.955h5.617c-.242 1.29-.97 2.382-2.065 3.116v2.587h3.34c1.954-1.8 3.081-4.45 3.081-7.59 0-.695-.062-1.368-.168-2.068Z" />
+      <path d="M12 22c2.76 0 5.075-.915 6.766-2.478l-3.34-2.587c-.915.615-2.085.978-3.426.978-2.634 0-4.864-1.78-5.66-4.172H2.89v2.671A10 10 0 0 0 12 22Z" />
+      <path d="M6.34 13.741A5.996 5.996 0 0 1 6.027 12c0-.603.104-1.187.313-1.741V7.588H2.89A10 10 0 0 0 2 12c0 1.613.386 3.14 1.07 4.412l3.27-2.671Z" />
+      <path d="M12 6.087c1.5 0 2.848.516 3.908 1.529l2.933-2.933C17.07 3.03 14.756 2 12 2a10 10 0 0 0-9.11 5.588l3.45 2.671c.796-2.392 3.026-4.172 5.66-4.172Z" />
+    </svg>
+  )
+}
+
 export function LoginForm({ googleEnabled }: { googleEnabled: boolean }) {
   const router = useRouter()
   const searchParams = useSearchParams()
@@ -49,7 +65,8 @@ export function LoginForm({ googleEnabled }: { googleEnabled: boolean }) {
       return
     }
 
-    const user = res.data?.user as Record<string, unknown> | undefined
+    const sessionCheck = await authClient.getSession()
+    const user = (sessionCheck.data?.user || res.data?.user) as Record<string, unknown> | undefined
     const role = typeof user?.role === "string" ? user.role : "user"
     const destination = callbackUrl
       ? safeInternalCallback(callbackUrl)
@@ -179,6 +196,7 @@ export function LoginForm({ googleEnabled }: { googleEnabled: boolean }) {
             onClick={handleGoogleLogin}
             className="h-11 w-full rounded-full"
           >
+            <GoogleMonochromeIcon />
             Continue with Google
           </Button>
         </div>
@@ -486,6 +504,7 @@ export function RegisterForm({ googleEnabled }: { googleEnabled: boolean }) {
             onClick={handleGoogleLogin}
             className="h-11 w-full rounded-full"
           >
+            <GoogleMonochromeIcon />
             Continue with Google
           </Button>
         </div>

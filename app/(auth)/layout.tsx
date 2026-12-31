@@ -33,7 +33,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       </div>
 
       {/* Editorial Panel */}
-      <div className="relative hidden overflow-hidden bg-surface-subtle lg:col-span-6 lg:block xl:col-span-7">
+      <div className="relative hidden overflow-hidden bg-surface-subtle lg:sticky lg:top-0 lg:col-span-6 lg:block lg:h-screen xl:col-span-7">
         <Image
           src="/images/auth-day.jpg"
           alt="Curated pre-owned leather bag, mechanical keyboard, and vintage watch in morning light"
