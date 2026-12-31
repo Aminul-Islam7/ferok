@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 64" width="210" height="64" fill="none" role="img" aria-label="Ferok">
+  <g transform="translate(0, 0)">
+    <path d="M12 31C12 19.954 20.954 11 32 11H44C46.209 11 48 12.791 48 15V21C48 23.209 46.209 25 44 25H32C28.686 25 26 27.686 26 31V33C26 35.209 24.209 37 22 37H16C13.791 37 12 35.209 12 33V31Z" fill="#0E8A7D"/>
+    <path d="M52 33C52 44.046 43.046 53 32 53H20C17.791 53 16 51.209 16 49V43C16 40.791 17.791 39 20 39H32C35.314 39 38 36.314 38 33V31C38 28.791 39.791 27 42 27H48C50.209 27 52 28.791 52 31V33Z" fill="#92B84A"/>
+    <rect x="28.5" y="28.5" width="7" height="7" rx="2" transform="rotate(45 32 32)" fill="#0E8A7D"/>
+  </g>
+  <text x="68" y="43" fill="#141C19" font-family="'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.03em">Ferok</text>
+</svg>
